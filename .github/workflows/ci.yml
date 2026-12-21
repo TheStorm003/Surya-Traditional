@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t surya-traditional:test .
+
+      - name: Smoke test
+        run: |
+          docker run -d -p 8080:80 --name site surya-traditional:test
+          sleep 3
+          curl --fail --silent --head http://localhost:8080/index.html > /dev/null
+          docker logs site
+
+      - name: Log in to GitHub Container Registry
+        if: github.event_name == 'push'
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Push image
+        if: github.event_name == 'push'
+        run: |
+          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          docker tag surya-traditional:test ghcr.io/$OWNER/surya-traditional:latest
+          docker tag surya-traditional:test ghcr.io/$OWNER/surya-traditional:${{ github.sha }}
+          docker push ghcr.io/$OWNER/surya-traditional:latest
+          docker push ghcr.io/$OWNER/surya-traditional:${{ github.sha }}
