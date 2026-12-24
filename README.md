@@ -14,7 +14,7 @@ Then open http://localhost:8080
 ## DevOps work (in progress)
 - [x] Docker image served by Nginx
 - [x] CI pipeline with GitHub Actions
-- [ ] Infrastructure on AWS with Terraform
+- [x] Infrastructure on AWS with Terraform
 
 ## Notes
 The OTP login is a front-end demo; the OTP is generated in the browser and is not a real authentication system.
