@@ -55,4 +55,4 @@ Through the Surya Traditional project, I gained practical experience in both web
 - Infrastructure as Code: Learned to use Terraform to provision AWS resources, configure security groups and launch EC2 instances.
 - Cloud Deployment: Understood how to deploy a containerised application on AWS EC2 and access it over the internet.
 - DevOps Workflow: Gained an understanding of the complete software delivery lifecycle, from writing code and version control to automated testing, image publishing and cloud deployment.
-Overall Learning: This project helped me understand how frontend development, database integration, Docker, CI/CD pipelines, cloud infrastructure and automation work together to take a web application from local development to cloud deployment.
+- Overall Learning: This project helped me understand how frontend development, database integration, Docker, CI/CD pipelines, cloud infrastructure and automation work together to take a web application from local development to cloud deployment.
